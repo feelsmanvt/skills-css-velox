@@ -45,6 +45,8 @@ Guide officiel : https://chat.velox-panel.org/docs/css.html
 | `.chat-head` | barre du haut d'une conversation |
 | `.messages` | zone de défilement des messages |
 | `.msg`, `.msg-head`, `.msg-content` | un message, son en-tête (nom, heure), son texte |
+| `.msg.grouped` | message qui suit un message de la même personne (sans en-tête) |
+| `.messages-inner > div` | enveloppe de chaque message (les `.msg` ne sont pas frères directs) |
 | `.msg.system` | messages système (bienvenue, bots) |
 | `.mention`, `.mention.me` | mentions @, et celles qui visent l'utilisateur |
 | `.reactions`, `.reaction.me` | réactions sous un message, les siennes |
@@ -68,6 +70,12 @@ Guide officiel : https://chat.velox-panel.org/docs/css.html
 - Pas d'images ni de polices externes (`url(https://…)`, `@import`) sans le signaler : le site hébergeur verrait l'adresse IP. Préférer couleurs, dégradés et polices système (`Georgia`, `'Segoe UI'`, `system-ui`, `monospace`).
 - `!important` seulement si une règle ne s'applique pas sans.
 - Les noms de classes peuvent évoluer ; les variables restent stables.
+- Si tu changes l'espacement des messages (`padding`, `margin` sur `.msg`), garde les messages groupés serrés, sinon chaque ligne d'une même personne paraît isolée :
+  ```css
+  .msg:not(.grouped) { margin-top: 9px; }
+  .msg.grouped { padding-top: 2px; }
+  .messages-inner > div:has(+ div > .msg.grouped) > .msg { padding-bottom: 2px; }
+  ```
 - Rester raisonnable : 10 à 80 lignes, des animations courtes (≤ 0,4 s), rien qui clignote en continu.
 
 ## Exemple 1 : couleurs seules (marche partout)

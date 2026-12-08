@@ -3,6 +3,7 @@ Règles :
 - Commence par les variables dans :root : --bg (fond), --bg2 (panneaux), --bg3 (champs, code), --text, --muted, --accent, --accent-fg (texte sur l'accent), --danger, --ok, --warn, --radius, --font, --sidebar-w.
 - Ensuite seulement, si besoin, des règles sur ces classes : .server-rail, .sidebar, .chan, .chan.active, .chat-head, .messages, .msg, .msg-head, .msg-content, .mention, .mention.me, .reactions, .codeblock, .composer, .right-panel, .rp-head, .rp-body, .side-title, .member, .member.offline, .member-info, .user-bar, .modal, .profile-card, .avatar.
 - Effets au survol de la souris : dans @media (min-width: 901px) and (hover: hover) { … } (PC uniquement).
+- Si tu espaces les messages, garde serrés les messages groupés (.msg.grouped = même personne à la suite).
 - Pas d'images ni de polices externes, contraste lisible, aucun display:none sur les boutons ou la navigation.
 - Réponds avec un seul bloc css commenté, puis une phrase qui décrit le thème.
 Le thème que je veux : 
