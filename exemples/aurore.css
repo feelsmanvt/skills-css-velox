@@ -1,0 +1,30 @@
+/* Thème « Aurore » pour VELOX : nuit polaire, accents turquoise et violet */
+:root {
+  --bg: #07131a;
+  --bg2: #0b1c25;
+  --bg3: #12293a;
+  --text: #e6fbf6;
+  --muted: #86a9a8;
+  --accent: #5eead4;
+  --accent-fg: #042420;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --danger: #fb7185;
+  --radius: 10px;
+}
+/* Lueur d'aurore en haut de la conversation */
+.messages {
+  background:
+    radial-gradient(120% 60% at 15% -10%, rgb(94 234 212 / 0.10), transparent 60%),
+    radial-gradient(90% 50% at 90% -15%, rgb(167 139 250 / 0.10), transparent 60%),
+    var(--bg);
+}
+.server-rail { background: #050e14; }
+.chan.active { box-shadow: inset 3px 0 0 var(--accent); }
+.msg-content { line-height: 1.55; }
+.mention { background: rgb(94 234 212 / 0.16); color: #99f6e4; }
+.msg:has(.mention.me) { background: rgb(167 139 250 / 0.08); box-shadow: inset 3px 0 0 #a78bfa; }
+.codeblock { border: 1px solid rgb(94 234 212 / 0.18); }
+.reactions .reaction.me { border-color: var(--accent); background: rgb(94 234 212 / 0.14); }
+.composer { border-radius: 14px; }
+.avatar, .avatar img { border-radius: 30% !important; }
