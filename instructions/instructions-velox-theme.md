@@ -30,6 +30,10 @@ Guide officiel : https://chat.velox-panel.org/docs/css.html
 | `--radius` | arrondi des boutons et champs | `6px` |
 | `--font` / `--mono` | police du texte / du code | Inter / Cascadia Code |
 | `--sidebar-w` | largeur de la colonne des salons | `248px` |
+| `--wallpaper` | fond d'écran : `url("…")` d'une image, d'un GIF ou d'une vidéo MP4/WebM (vidéo en boucle, muette) | aucun |
+| `--wallpaper-dim` / `--wallpaper-blur` | voile sombre (0 à 1) / flou du fond | `0.45` / `0px` |
+| `--wallpaper-position` | cadrage du fond (`center`, `top`, `30% 50%`) | `center` |
+| `--panel-opacity` / `--panel-blur` | opacité des panneaux par-dessus le fond (0 à 1) / flou derrière eux | `0.55` / `8px` |
 | `--shadow` | ombre des fenêtres et menus | — |
 
 `--border`, `--hover`, `--active` et `--accent-soft` sont calculées automatiquement à partir de `--text` et `--accent` : inutile de les redéfinir.
@@ -67,7 +71,8 @@ Guide officiel : https://chat.velox-panel.org/docs/css.html
 ## Règles
 
 - Jamais de `display: none` sur les réglages, la navigation ou les boutons : l'utilisateur pourrait se bloquer.
-- Pas d'images ni de polices externes (`url(https://…)`, `@import`) sans le signaler : le site hébergeur verrait l'adresse IP. Préférer couleurs, dégradés et polices système (`Georgia`, `'Segoe UI'`, `system-ui`, `monospace`).
+- Pour un fond (image, GIF, anime, vidéo), utiliser **uniquement `--wallpaper`** : jamais `background: url(…)` sur `.messages` ou `body`, car les panneaux opaques le cacheraient. Si l'utilisateur n'a pas d'adresse, lui dire d'utiliser **Paramètres → Mode Développeur → Fond d'écran → Choisir un fichier** (jusqu'à 50 Mo), qui héberge le fichier sur VELOX. Avec un fond, garder `--panel-opacity` entre 0.4 et 0.8 pour que le texte reste lisible.
+- Pas de polices externes (`@import`) sans le signaler : le site hébergeur verrait l'adresse IP (même chose pour une image externe). Préférer les polices système (`Georgia`, `'Segoe UI'`, `system-ui`, `monospace`).
 - `!important` seulement si une règle ne s'applique pas sans.
 - Les noms de classes peuvent évoluer ; les variables restent stables.
 - Si tu changes l'espacement des messages (`padding`, `margin` sur `.msg`), garde les messages groupés serrés, sinon chaque ligne d'une même personne paraît isolée :
@@ -107,4 +112,19 @@ Guide officiel : https://chat.velox-panel.org/docs/css.html
   .right-panel:hover .rp-search { display: block; }
   .right-panel:hover .member { justify-content: flex-start; }
 }
+```
+
+## Exemple 3 : fond animé (image, GIF ou vidéo)
+
+```css
+/* Thème « Miku » : vidéo en fond, panneaux verre dépoli turquoise */
+:root {
+  --wallpaper: url("https://chat.velox-panel.org/media/…/miku.mp4"); /* ou le fichier choisi dans Paramètres */
+  --wallpaper-dim: 0.35;
+  --panel-opacity: 0.5;
+  --panel-blur: 12px;
+  --accent: #39c5bb; --accent-fg: #00201d;
+  --radius: 12px;
+}
+.mention { background: rgb(57 197 187 / .2); color: #8ff3ea; }
 ```
