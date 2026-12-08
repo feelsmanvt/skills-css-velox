@@ -7,7 +7,7 @@ description: Crée des thèmes CSS personnalisés pour la messagerie VELOX (coul
 
 VELOX est une messagerie (serveurs, salons, messages privés, appels) disponible sur le web, sur PC (Windows) et sur Android.
 Un thème est un bloc de CSS que l'utilisateur colle dans **Paramètres → Mode Développeur → CSS personnalisé** (le Mode Développeur doit être activé). Il ne change que son propre affichage, sur tous ses appareils.
-Guide officiel : https://chat.velox-panel.org/docs/css.html
+Guide officiel : https://chat.velox-panel.org/docs/css.html (fonds d'écran : https://chat.velox-panel.org/docs/css.html#fond)
 
 ## Méthode
 
@@ -36,6 +36,7 @@ Guide officiel : https://chat.velox-panel.org/docs/css.html
 | `--wallpaper` | fond d'écran : `url("…")` d'une image, d'un GIF ou d'une vidéo MP4/WebM (vidéo en boucle, muette) | aucun |
 | `--wallpaper-dim` / `--wallpaper-blur` | voile sombre (0 à 1) / flou du fond | `0.45` / `0px` |
 | `--wallpaper-position` | cadrage du fond (`center`, `top`, `30% 50%`) | `center` |
+| `--wallpaper-zoom` | agrandissement du fond (`1.1` = 10 % plus grand, utile avec un flou) | `1` |
 | `--panel-opacity` / `--panel-blur` | opacité des panneaux par-dessus le fond (0 à 1) / flou derrière eux | `0.55` / `8px` |
 | `--shadow` | ombre des fenêtres et menus | — |
 
