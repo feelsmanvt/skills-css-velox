@@ -1,0 +1,16 @@
+/* Thème « Encre » : bleu nuit, accents ambre, cartes douces */
+:root {
+  --bg: #0b1020; --bg2: #11182c; --bg3: #1a2340;
+  --text: #eef1fb; --muted: #9aa6c8;
+  --accent: #ffc46b; --accent-fg: #241600;
+  --radius: 8px;
+  --vx-card-bg: #141d36; --vx-card-radius: 14px;        /* sondages, messages programmés */
+  --vx-inbox-row-bg: transparent; --vx-inbox-dot: #ffc46b;
+  --vx-project-col-bg: #0f1629; --vx-project-card-bg: #1a2340; --vx-project-card-radius: 10px;
+  --vx-voice-bg: #1a2340; --vx-voice-radius: 18px;
+  --vx-translation-line: #7aa2ff;
+  --vx-dock-bg: #11182c; --vx-picker-servers-bg: #0b1020;
+  --vx-thread-w: 480px;
+}
+.note-preview h1, .note-preview h2 { color: var(--accent); }
+.poll-opt.chosen { font-weight: 600; }

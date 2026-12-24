@@ -38,7 +38,11 @@ Si votre IA ne peut pas ouvrir de lien, collez le contenu de [`prompt-rapide.txt
 | [`AGENTS.md`](AGENTS.md) | Lu automatiquement par **Codex CLI** et les agents compatibles |
 | [`GEMINI.md`](GEMINI.md) | Lu automatiquement par **Gemini CLI** |
 | [`prompt-rapide.txt`](prompt-rapide.txt) | Un seul message à coller dans **n'importe quelle IA**, même gratuite |
-| [`exemples/`](exemples) | Thèmes d'exemple : **Aurore** (couleurs) et **Dock** (panneau des membres animé, PC) |
+| [`exemples/`](exemples) | Thèmes d'exemple : **Aurore** (couleurs), **Dock** (panneau des membres animé, PC) et **Encre** (sondages, projets, notes, vocaux) |
+
+## Déjà installé ?
+
+Mise à jour du **24 décembre 2026** : variables par zone (`--vx-…`), boîte de réception, sondages, projets, notes, traduction, messages vocaux, discussions et emojis sur téléphone. Reprenez le fichier que vous utilisez (ou réimportez le zip) pour en profiter. Les anciens thèmes continuent de marcher.
 
 ## Installation manuelle
 

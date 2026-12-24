@@ -5,7 +5,7 @@ description: Crée des thèmes CSS personnalisés pour la messagerie VELOX (coul
 
 # Créer un thème CSS pour VELOX
 
-VELOX est une messagerie (serveurs, salons, messages privés, appels) disponible sur le web, sur PC (Windows) et sur Android.
+VELOX est une messagerie (serveurs, salons, messages privés, appels) disponible sur le web, sur PC (Windows et Linux) et sur Android.
 Un thème est un bloc de CSS que l'utilisateur colle dans **Paramètres → Mode Développeur → CSS personnalisé** (le Mode Développeur doit être activé). Il ne change que son propre affichage, sur tous ses appareils.
 Guide officiel : https://chat.velox-panel.org/docs/css.html (fonds d'écran : https://chat.velox-panel.org/docs/css.html#fond)
 
@@ -40,13 +40,48 @@ Guide officiel : https://chat.velox-panel.org/docs/css.html (fonds d'écran : ht
 | `--panel-opacity` / `--panel-blur` | opacité des panneaux par-dessus le fond (0 à 1) / flou derrière eux | `0.55` / `8px` |
 | `--shadow` | ombre des fenêtres et menus | — |
 
+### Identité « Studio » (forme de l'interface)
+
+VELOX a sa propre identité : serveurs en onglets en haut (PC), sommaire numéroté (A · 01, 02…), salon ouvert en bande claire, messages en bulles (les siens à droite), coins coupés, grille de points en fond. Tout passe par ces variables :
+
+| Variable | Rôle | Base |
+|---|---|---|
+| `--chamfer` | coin coupé des onglets, du salon ouvert et des bulles (`0px` = coins droits) | `10px` |
+| `--pattern` / `--pattern-size` | motif du fond de conversation (`none` pour l'enlever) / taille | grille de points / `22px` |
+| `--active-bg` / `--active-fg` | élément actif (onglet, salon ouvert, sa propre réaction) | `--text` / `--bg` |
+| `--bubble-bg` / `--bubble-fg` | bulles des autres | `--bg3` / `--text` |
+| `--bubble-own-bg` / `--bubble-own-fg` | ses propres bulles | `--text` / `--bg` |
+| `--own-dir` / `--own-align` | place de ses messages (`row` / `flex-start` = à gauche) | `row-reverse` / `flex-end` |
+| `--cat-prefix` / `--chan-prefix` / `--chan-here` | « A · », « 01 », « ICI » (`""` pour masquer) | — |
+| `--font-display` / `--display-tracking` | police et espacement des titres | Space Grotesk ou Inter / `-0.03em` |
+| `--topbar-h` | hauteur de la barre des onglets (PC) | `56px` |
+| `--meta-tracking` | espacement des petites étiquettes en majuscules | `0.1em` |
+
+Ces variables de couleur ne sont pas définies dans `:root` : elles retombent sur `--text`, `--bg`, `--bg3`. Les définir suffit. Les bulles sont désactivées en mode compact (`body.compact`).
+
 `--border`, `--hover`, `--active` et `--accent-soft` sont calculées automatiquement à partir de `--text` et `--accent` : inutile de les redéfinir.
+
+## Variables par zone (facultatives)
+
+Sans réglage, chaque zone suit les variables de base : les anciens thèmes ne changent pas.
+
+- **Fonds** : `--vx-topbar-bg`, `--vx-sidebar-bg`, `--vx-userbar-bg`, `--vx-head-bg`, `--vx-panel-bg`, `--vx-composer-bg`, `--vx-dock-bg` (panneau emojis du téléphone), `--vx-modal-bg`, `--vx-modal-foot-bg`, `--vx-backdrop`, `--vx-menu-bg`, `--vx-picker-bg`, `--vx-toast-bg`, `--vx-code-bg`, `--vx-card-bg` et `--vx-poll-option-bg` (sondages), `--vx-project-col-bg`, `--vx-project-card-bg`, `--vx-avatar-bg`.
+- **Boutons** : `--vx-button-bg`, `--vx-button-border`, `--vx-button-radius`, `--vx-primary-bg`, `--vx-primary-fg`.
+- **Formes** : `--vx-radius-xs`, `-s`, `-m`, `-l`, `-xl`, `-pill` (arrondis de toute l'interface), `--vx-avatar-radius`, `--vx-modal-radius`, `--vx-menu-radius`, `--vx-picker-radius`, `--vx-card-radius`, `--vx-composer-radius`, `--vx-composer-border`, `--vx-project-col-radius`, `--vx-project-card-radius`.
+- **Messages et boîte de réception** : `--vx-inbox-row-bg`, `--vx-inbox-dot`, `--vx-voice-bg`, `--vx-voice-radius`, `--vx-translation-line`, `--vx-thread-link-bg`, `--vx-thread-w` (largeur du panneau de discussion sur PC).
+- **Mouvement** : `--vx-speed` (`0` = instantané, `1` = normal).
+- **Couleurs fixes, par famille** : `--vx-white`, `--vx-black`, `--vx-surface`, `--vx-gray`, `--vx-red`, `--vx-orange`, `--vx-yellow`, `--vx-green`, `--vx-cyan`, `--vx-blue`, `--vx-purple`.
+
+Repères pour cibler un élément précis : `.app[data-server|data-channel|data-view|data-kind|data-screen]`, `.chan[data-channel|data-kind]`, `.rail-btn[data-server]`, `.msg[data-author|data-type]`, `.modal-backdrop[data-modal]`, `.ico[data-icon]`.
 
 ## Classes utilisables
 
 | Classe | Élément |
 |---|---|
-| `.server-rail` | colonne des serveurs, tout à gauche |
+| `.server-rail` | barre des serveurs : onglets en haut sur PC, colonne dans le menu sur téléphone |
+| `.rail-btn`, `.rail-btn.active`, `.rail-name` | un onglet (serveur, messages privés), l'onglet ouvert, son nom |
+| `.rail-brand`, `.rail-go` | logo VELOX, bouton « Aller à… » (Ctrl K) |
+| `.chan-category`, `.cat-name` | une catégorie de salons, son titre |
 | `.sidebar` | colonne des salons ou des conversations |
 | `.server-head`, `.server-head-banner` | en-tête du serveur, sa bannière |
 | `.chan`, `.chan.active` | un salon dans la liste, le salon ouvert |
@@ -55,6 +90,7 @@ Guide officiel : https://chat.velox-panel.org/docs/css.html (fonds d'écran : ht
 | `.msg`, `.msg-head`, `.msg-content` | un message, son en-tête (nom, heure), son texte |
 | `.msg.grouped` | message qui suit un message de la même personne (sans en-tête) |
 | `.messages-inner > div` | enveloppe de chaque message (les `.msg` ne sont pas frères directs) |
+| `.msg.own` | ses propres messages (bulles à droite) |
 | `.msg.system` | messages système (bienvenue, bots) |
 | `.mention`, `.mention.me` | mentions @, et celles qui visent l'utilisateur |
 | `.reactions`, `.reaction.me` | réactions sous un message, les siennes |
@@ -70,7 +106,33 @@ Guide officiel : https://chat.velox-panel.org/docs/css.html (fonds d'écran : ht
 | `.avatar` | photos de profil |
 | `.voice-room`, `.call-stage` | salon vocal, écran d'appel |
 | `.toast` | notifications en bas de l'écran |
+| `.chan.unread` | salon avec des messages non lus |
+| `.ping-badge` | badge rouge « @n » des mentions non lues |
+| `.rp-filters` / `.rp-chip` (`.rp-chip.on`) | filtres de la recherche d'un salon (Médias, GIF, Liens…) |
+| `.rp-grid` / `.rp-thumb` | grille des médias trouvés par la recherche |
+| `.gallery-sheet` / `.gallery-cell` (`.gallery-cell.on`) | galerie du téléphone (bouton + sur Android) |
 | `body.light` | présent quand le thème clair est choisi |
+
+## Écrans récents (boîte de réception, sondages, projets, notes, vocaux…)
+
+Ils suivent déjà les variables de base : un thème de couleurs les habille sans rien ajouter. Pour aller plus loin :
+
+| Classe | Élément |
+|---|---|
+| `.inbox-row`, `.inbox-row.unread`, `.inbox-dot`, `.inbox-filters button.on` | boîte de réception : une ligne, non lue, son point, le filtre choisi |
+| `.sched-card`, `.sched-card.editing` | un message programmé, en cours de modification |
+| `.translation`, `.translation-text` | traduction affichée sous un message |
+| `.voice-player`, `.vp-play`, `.vp-wave span.done`, `.vp-phrase.on` | message vocal : lecteur, bouton, partie écoutée, phrase en cours |
+| `.thread-link`, `.thread-panel`, `.disc-bar` | lien vers une discussion, panneau à droite (PC), sa durée |
+| `.poll`, `.poll-opt`, `.poll-opt.chosen`, `.poll-fill`, `.poll-result` | sondage : carte, réponse, réponse choisie, barre de résultat, résultat final |
+| `.project-board`, `.project-col`, `.project-card`, `.project-prio.p2` | tableau de projet, colonne, tâche, priorité haute |
+| `.task-sheet`, `.task-side` | fiche d'une tâche, sa colonne de réglages |
+| `.note-explorer`, `.note-item.active`, `.note-editor`, `.note-preview`, `.note-tag`, `.note-side` | salon de notes : liste, note ouverte, éditeur, aperçu, tag, panneau de droite |
+| `.picker`, `.picker-grid`, `.picker-servers`, `.server-tab` | sélecteur d'emojis, sa grille, la barre des serveurs en bas |
+| `.dock-tabs` | onglets Emojis, GIF, Autocollants à la place du clavier (téléphone) |
+| `.share-mode`, `.share-mode.active` | modes du partage d'écran |
+
+Deux variables de plus pour la barre des serveurs du sélecteur d'emojis : `--vx-picker-servers-bg` (fond) et `--vx-server-tab-bg` (pastille d'un serveur sans icône).
 
 ## Règles
 
@@ -131,4 +193,25 @@ Guide officiel : https://chat.velox-panel.org/docs/css.html (fonds d'écran : ht
   --radius: 12px;
 }
 .mention { background: rgb(57 197 187 / .2); color: #8ff3ea; }
+```
+
+## Exemple 4 : habiller les écrans récents
+
+```css
+/* Thème « Encre » : bleu nuit, accents ambre, cartes douces */
+:root {
+  --bg: #0b1020; --bg2: #11182c; --bg3: #1a2340;
+  --text: #eef1fb; --muted: #9aa6c8;
+  --accent: #ffc46b; --accent-fg: #241600;
+  --radius: 8px;
+  --vx-card-bg: #141d36; --vx-card-radius: 14px;        /* sondages, messages programmés */
+  --vx-inbox-row-bg: transparent; --vx-inbox-dot: #ffc46b;
+  --vx-project-col-bg: #0f1629; --vx-project-card-bg: #1a2340; --vx-project-card-radius: 10px;
+  --vx-voice-bg: #1a2340; --vx-voice-radius: 18px;
+  --vx-translation-line: #7aa2ff;
+  --vx-dock-bg: #11182c; --vx-picker-servers-bg: #0b1020;
+  --vx-thread-w: 480px;
+}
+.note-preview h1, .note-preview h2 { color: var(--accent); }
+.poll-opt.chosen { font-weight: 600; }
 ```
